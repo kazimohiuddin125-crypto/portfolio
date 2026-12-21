@@ -1,0 +1,4 @@
+import "/cdn/assets/startup-v2/optimized/assets/manifest-be1f9457.js";
+window.__reactRouterManifest.externalModuleEntry = "/cdn/assets/startup-v2/optimized/assets/" + new URL(import.meta.url).pathname.split("/").pop();
+window.__reactRouterRouteModules = {};
+import("/cdn/assets/startup-v2/optimized/assets/685809.72281e1989.js");
