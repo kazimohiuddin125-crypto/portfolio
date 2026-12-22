@@ -1,0 +1,66 @@
+[
+  {
+    "title": "STREEWISE",
+    "category": "Clothing website",
+    "type": "Personal project",
+    "description": "A clothing e-commerce website concept with product categories, product listings and an admin panel for managing products.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "demo": "",
+    "github": "https://github.com/kazimohiuddin125-crypto/streewise",
+    "note": "Live demo being prepared",
+    "image": "",
+    "mono": "SW"
+  },
+  {
+    "title": "Car Management System",
+    "category": "Database application",
+    "type": "Academic project",
+    "description": "A PHP and MySQL project for managing car information, categories, availability and booking records.",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "CRUD"
+    ],
+    "demo": "",
+    "github": "https://github.com/kazimohiuddin125-crypto",
+    "note": "Academic project",
+    "image": "",
+    "mono": "CM"
+  },
+  {
+    "title": "TRACKU BD",
+    "category": "Android application",
+    "type": "Personal project",
+    "description": "An Android phone registration and finder app concept with user sign-in and device information stored in Firebase.",
+    "tags": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firebase"
+    ],
+    "demo": "",
+    "github": "https://github.com/kazimohiuddin125-crypto",
+    "note": "In development",
+    "image": "",
+    "mono": "TU"
+  },
+  {
+    "title": "Personal Portfolio",
+    "category": "Personal website",
+    "type": "Live portfolio",
+    "description": "This website introduces my background, skills, education and selected development projects.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "demo": "https://kazimohiuddin125-crypto.github.io/portfolio/",
+    "github": "https://github.com/kazimohiuddin125-crypto",
+    "note": "",
+    "image": "",
+    "mono": "KM"
+  }
+]

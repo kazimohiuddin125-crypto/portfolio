@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Projects</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0607;color:#f7f3f2;font:15px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:30px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px}
+section{background:#190b0e;border:1px solid rgba(225,91,105,.2);border-radius:16px;padding:22px;margin-top:20px}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:13px;color:#c9b9bc}
+input,textarea{font:inherit;width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0d0708;color:#fff}
+textarea{min-height:100px;resize:vertical}
+button{font:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:10px 18px;background:#8a0f18;color:#fff}
+button.ghost{background:transparent}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+ul{list-style:none;padding:0;margin:0}
+li button{padding:5px 12px;font-size:13px}
+#msg{position:sticky;bottom:12px;margin-top:16px;padding:12px 16px;border-radius:10px;background:#2a0d12;border:1px solid #d13a48}
+#msg:empty{display:none}
+a{color:#ff9aa3}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Project admin</h1>
+<a href="index.html">← Back to website</a>
+
+<section id="login">
+  <h2>Sign in</h2>
+  <form id="lf">
+    <label>GitHub username<input id="owner" value="kazimohiuddin125-crypto" required></label>
+    <label>Repository<input id="repo" value="portfolio" required></label>
+    <label>Branch<input id="branch" value="main" required></label>
+    <label>GitHub access token<input id="token" type="password" autocomplete="off" required></label>
+    <button>Sign in</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <section>
+    <h2 id="formTitle">Add a project</h2>
+    <form id="pf">
+      <label>Title<input id="title" required></label>
+      <label>Category (e.g. Clothing website)<input id="category" required></label>
+      <label>Type (e.g. Personal project)<input id="type" required></label>
+      <label>Description<textarea id="description" required></textarea></label>
+      <label>Tags, separated by commas<input id="tags" placeholder="HTML, CSS, JavaScript"></label>
+      <label>Live demo link (optional)<input id="demo" type="url" placeholder="https://"></label>
+      <label>GitHub link (optional)<input id="github" type="url" placeholder="https://"></label>
+      <label>Status note, shown when there is no demo link<input id="note" placeholder="In development"></label>
+      <label>Cover image (optional)<input id="image" type="file" accept="image/*"></label>
+      <div class="row"><button id="save">Publish project</button><button type="button" class="ghost" id="cancel" hidden>Cancel edit</button></div>
+    </form>
+  </section>
+  <section>
+    <h2>Your projects</h2>
+    <ul id="list"></ul>
+    <p><button class="ghost" id="logout">Sign out</button></p>
+  </section>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var cfg=null,projects=[],editing=null;
+  var fields=['title','category','type','description','demo','github','note'];
+  function say(t){$('msg').textContent=t}
+  function busy(b){document.querySelectorAll('button').forEach(function(x){x.disabled=b})}
+
+  function api(path,opts){
+    opts=opts||{};
+    opts.cache='no-store';
+    opts.headers={'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json'};
+    return fetch('https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+path,opts).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok){var e=new Error(
+          r.status===401?'Token is wrong or expired.':
+          r.status===403?'Token has no write permission (Contents: Read and write).':
+          r.status===404?'Repository or file not found. Check the names and token access.':
+          r.status===409?'The file changed meanwhile. Please try again.':(j.message||'GitHub error '+r.status));
+          e.status=r.status;throw e}
+        return j;
+      });
+    });
+  }
+  function b64(str){var b=new TextEncoder().encode(str),s='';b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
+  function unb64(s){var bin=atob(s.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(bin,function(c){return c.charCodeAt(0)}))}
+
+  function readFile(){
+    return api('/contents/projects.json?ref='+encodeURIComponent(cfg.branch)).then(function(f){
+      var list=JSON.parse(unb64(f.content));
+      if(!Array.isArray(list))throw new Error('projects.json is not a list.');
+      return {sha:f.sha,list:list};
+    });
+  }
+  // always apply the change to the newest copy on GitHub
+  function change(fn,message){
+    return readFile().then(function(f){
+      var list=fn(f.list);
+      return api('/contents/projects.json',{method:'PUT',body:JSON.stringify({message:message,branch:cfg.branch,sha:f.sha,content:b64(JSON.stringify(list,null,2))})})
+        .then(function(){projects=list;draw()});
+    });
+  }
+  function find(list,p){
+    var key=JSON.stringify(p);
+    var i=list.findIndex(function(x){return JSON.stringify(x)===key});
+    if(i<0)throw new Error('This project changed on GitHub. Sign in again and retry.');
+    return i;
+  }
+
+  function uploadImage(file){
+    if(!file)return Promise.resolve('');
+    return createImageBitmap(file).then(function(img){
+      var k=Math.min(1,1200/img.width),c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      var data=c.toDataURL('image/jpeg',.85).split(',')[1],path='images/project-'+Date.now()+'.jpg';
+      return api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Add project image',branch:cfg.branch,content:data})}).then(function(){return path});
+    });
+  }
+
+  function reset(){editing=null;$('pf').reset();$('formTitle').textContent='Add a project';$('save').textContent='Publish project';$('cancel').hidden=true}
+  function btn(t,fn){var b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=t;b.onclick=fn;return b}
+  function draw(){
+    var ul=$('list');ul.textContent='';
+    projects.forEach(function(p,i){
+      var li=document.createElement('li'),name=document.createElement('span'),row=document.createElement('span');
+      name.textContent=(i+1)+'. '+p.title;row.className='row';
+      if(i>0)row.appendChild(btn('↑',function(){run('Moving…',change(function(l){var n=find(l,p);if(n>0){l.splice(n-1,0,l.splice(n,1)[0])}return l},'Reorder projects'))}));
+      row.appendChild(btn('Edit',function(){
+        editing=p;fields.forEach(function(f){$(f).value=p[f]||''});$('tags').value=(p.tags||[]).join(', ');$('image').value='';
+        $('formTitle').textContent='Edit: '+p.title;$('save').textContent='Save changes';$('cancel').hidden=false;$('pf').scrollIntoView({behavior:'smooth'});
+      }));
+      row.appendChild(btn('Delete',function(){
+        if(!confirm('Delete "'+p.title+'" from the website?'))return;
+        run('Deleting…',change(function(l){l.splice(find(l,p),1);return l},'Delete project: '+p.title).then(reset));
+      }));
+      li.appendChild(name);li.appendChild(row);ul.appendChild(li);
+    });
+  }
+  function run(start,promise){
+    say(start);busy(true);
+    return promise.then(function(){say('Done. The website updates in about 1–2 minutes.')})
+      .catch(function(e){say(e.message)}).then(function(){busy(false)});
+  }
+
+  function signIn(){
+    say('Signing in…');busy(true);
+    readFile().then(function(f){
+      projects=f.list;draw();$('login').hidden=true;$('app').hidden=false;say('');
+      try{sessionStorage.setItem('adm',JSON.stringify(cfg))}catch(e){}
+    }).catch(function(e){say(e.message)}).then(function(){busy(false)});
+  }
+  $('lf').onsubmit=function(e){e.preventDefault();cfg={owner:$('owner').value.trim(),repo:$('repo').value.trim(),branch:$('branch').value.trim(),token:$('token').value.trim()};$('token').value='';signIn()};
+  $('logout').onclick=function(){try{sessionStorage.removeItem('adm')}catch(e){}location.reload()};
+  $('cancel').onclick=reset;
+  $('pf').onsubmit=function(e){
+    e.preventDefault();
+    var old=editing,p={};
+    fields.forEach(function(f){p[f]=$(f).value.trim()});
+    p.tags=$('tags').value.split(',').map(function(t){return t.trim()}).filter(Boolean);
+    run('Publishing…',uploadImage($('image').files[0]).then(function(path){
+      p.image=path||(old&&old.image)||'';
+      if(old&&old.mono&&old.title===p.title)p.mono=old.mono;
+      return change(function(l){if(old)l[find(l,old)]=p;else l.push(p);return l},(old?'Update':'Add')+' project: '+p.title);
+    }).then(reset));
+  };
+  try{cfg=JSON.parse(sessionStorage.getItem('adm'))}catch(e){}
+  if(cfg)signIn();
+})();
+</script>
+</body>
+</html>
