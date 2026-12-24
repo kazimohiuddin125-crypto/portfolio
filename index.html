@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Dark, cinematic personal portfolio with an interactive 3D hero, scroll reveals and tilting project cards. Sections: About, Expertise, Selected work and Contact. Maroon accent. Also known as a freelancer or developer portfolio, 3D website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#660000;--red:#b02a33;--bg:#0b0606;--ink:#ffffff;--mute:#a99896;--soft:#c9bcb9;--line:#2a1a1a;--card:#140b0b}
 .light{--bg:#ffffff;--ink:#140a0a;--mute:#6a5a5a;--soft:#4a3b3b;--line:#e6dada;--card:#faf4f4;--red:#660000}
@@ -320,6 +320,7 @@ section.s.mar .btn{color:#fff!important}
 <main id="top">
 <section class="hero">
   <canvas id="gl"></canvas><div class="fallback"></div>
+  <div class="bigword" aria-hidden="true">PORTFOLIO</div>
   <div class="wrap">
     <div class="eyebrow">CSE STUDENT AT IUBAT · DEVELOPER IN PROGRESS</div>
     <h1><span class="w"><i style="--d:0">I</i></span> <span class="w"><i style="--d:1">build</i></span> <span class="w"><i style="--d:2">websites</i></span> <span class="w"><i style="--d:3">&amp;</i></span> <em><span class="w"><i style="--d:4">Android</i></span> <span class="w"><i style="--d:5">apps.</i></span></em></h1>
@@ -382,7 +383,7 @@ section.s{padding:100px 0;border-top:1px solid var(--line)}
 </style>
 <section class="s light" id="work"><div class="wrap">
   <div class="num rv">01 — SELECTED WORK</div>
-  <h2 class="rv">Selected projects</h2>
+  <h2 class="rv"><span class="ln"><span>Selected</span></span> <span class="ln"><span><em>projects.</em></span></span></h2>
   <p class="projects-intro rv">Academic and personal projects, plus ideas I plan to build next. Those are marked “Coming soon”.</p>
   <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="web" aria-pressed="false">Web</button><button type="button" data-f="android" aria-pressed="false">Android</button><button type="button" data-f="soon" aria-pressed="false">Coming soon</button></div>
   <div class="proj project-grid">
@@ -435,7 +436,7 @@ section.s{padding:100px 0;border-top:1px solid var(--line)}
 
 <section class="s" id="about"><div class="wrap">
   <div class="num rv">02 — ABOUT</div>
-  <h2 class="rv">Curious mind. Practical projects. Continuous growth.</h2>
+  <h2 class="rv"><span class="ln"><span>Curious mind.</span></span> <span class="ln"><span><em>Practical projects.</em></span></span></h2>
   <div class="about">
     <div class="rv">
       <p>I’m studying Computer Science and Engineering at <a href="https://iubat.edu/" target="_blank" rel="noopener noreferrer">International University of Business Agriculture and Technology (IUBAT)</a>. I enjoy turning ideas into useful digital experiences and improving my skills through coursework and hands-on practice.</p>
@@ -482,7 +483,7 @@ section.s{padding:100px 0;border-top:1px solid var(--line)}
 </style>
 <section class="s light" id="expertise"><div class="wrap">
   <div class="num rv">03 — EXPERTISE</div>
-  <h2 class="rv">What I build</h2>
+  <h2 class="rv"><span class="ln"><span>What I</span></span> <span class="ln"><span><em>build.</em></span></span></h2>
   <div class="grid4">
     <div class="card rv"><div class="n">01</div><h3>Web Development</h3><ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>Responsive page layouts</li><li>GitHub Pages</li></ul></div>
     <div class="card rv"><div class="n">02</div><h3>Backend &amp; Database</h3><ul><li>PHP</li><li>MySQL</li><li>Database-driven projects</li><li>CRUD operations</li></ul></div>
@@ -504,7 +505,7 @@ section.s{padding:100px 0;border-top:1px solid var(--line)}
 </style>
 <section class="s" id="process"><div class="wrap">
   <div class="num rv">04 — PROCESS</div>
-  <h2 class="rv">How I work</h2>
+  <h2 class="rv"><span class="ln"><span>How I</span></span> <span class="ln"><span><em>work.</em></span></span></h2>
   <div class="steps">
     <div class="step rv"><b>01</b><h3>Discover</h3><p>I start by understanding the problem, the users and what is needed.</p></div>
     <div class="step rv"><b>02</b><h3>Design</h3><p>I sketch the screens and plan the data before writing code.</p></div>
@@ -529,7 +530,7 @@ textarea{min-height:130px;resize:vertical}
 </style>
 <section class="s mar" id="contact"><div class="wrap">
   <div class="num rv">05 — CONTACT</div>
-  <h2 class="rv">Let's build something.</h2>
+  <h2 class="rv"><span class="ln"><span>Let's build</span></span> <span class="ln"><span><em>something.</em></span></span></h2>
   <div class="contact">
     <p class="rv">I’m open to internships, collaborations and student project work. Send me a message and I’ll get back to you. You can also email me at <a href="mailto:kazimohiuddin125@gmail.com">kazimohiuddin125@gmail.com</a> or call <a href="tel:+8801985009015">+880 1985-009015</a>.</p>
     <form id="f" class="rv" action="https://api.web3forms.com/submit" method="POST">
@@ -830,6 +831,95 @@ section.s .num{color:#f5c77e}
 .track span::after{color:#f5c77e}
 .totop{position:fixed;right:18px;bottom:18px;z-index:30;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(120deg,#ff5d6e,#f5c77e);color:#1a070a;font-weight:800;text-decoration:none;opacity:0;visibility:hidden;transition:.3s}
 .totop.on{opacity:1;visibility:visible}
+
+/* poster-style lettering */
+.hero h1,section.s h2,footer strong,.track,.project-content h3,section.s .project-content h3,.card h3,.step h3,#pre .nm{font-family:Anton,Oswald,'Arial Narrow',Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.005em}
+.hero h1{font-size:min(clamp(52px,8.4vw,122px),15vh);line-height:1.04;max-width:none}
+.hero h1 em{display:block}
+.hero h1 em .w i{background:none!important;color:#ff3b47!important;-webkit-text-fill-color:#ff3b47!important}
+section.s h2{font-size:clamp(52px,9vw,124px);line-height:1.04;background:none;color:#f7f3f2!important;margin-bottom:36px}
+.ln{display:block;overflow:hidden;padding-top:.04em}
+.ln>span{display:block}
+.ln em{font-style:normal;color:#ff3b47}
+.js section.s h2.rv{opacity:1;transform:none}
+.js h2.rv .ln>span{transform:translateY(112%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.js h2.rv .ln+.ln>span{transition-delay:.14s}
+.js h2.rv.in .ln>span{transform:none}
+.bigword{position:absolute;left:0;right:0;top:13%;z-index:1;pointer-events:none;text-align:center;white-space:nowrap;font:400 23vw/1 Anton,Oswald,'Arial Narrow',Impact,sans-serif;color:#ff3b47;opacity:.16;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.project-content h3,section.s .project-content h3{font-size:25px}
+.card h3,.step h3{font-size:23px!important}
+footer strong{font-size:clamp(44px,9vw,120px);background:none;color:#f7f3f2}
+@media(max-width:860px){.hero h1{font-size:clamp(50px,14vw,96px)}section.s h2{font-size:clamp(46px,13vw,84px)}.bigword{top:17%}}
+@media(prefers-reduced-motion:reduce){.js h2.rv .ln>span{transform:none}}
 </style>
+<style>
+/* live-build effect: cursors, selection boxes, typing */
+#build{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.bc{position:absolute;left:0;top:0;opacity:0;transition:transform .5s cubic-bezier(.3,.9,.3,1),opacity .4s;color:var(--c)}
+.bc.on{opacity:1}
+.bc::before{content:"";display:block;width:12px;height:16px;background:var(--c);clip-path:polygon(0 0,100% 65%,55% 68%,35% 100%)}
+.bc b{position:absolute;left:11px;top:13px;background:var(--c);color:#120708;font:700 11px/1 Inter,system-ui,sans-serif;padding:5px 8px;border-radius:5px;white-space:nowrap}
+.bx{position:absolute;border:1px solid #5aa9ff;background:rgba(90,169,255,.09);transition:width .45s ease,height .45s ease,opacity .3s}
+.bx i{position:absolute;left:-1px;top:-18px;background:#5aa9ff;color:#06101c;font:600 10px/18px ui-monospace,monospace;font-style:normal;padding:0 6px;white-space:nowrap}
+.bx::after{content:"";position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:#fff;border:1px solid #5aa9ff}
+@media(max-width:720px){.bc b{font-size:9px;padding:4px 6px}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;
+  var layer=document.createElement('div');layer.id='build';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+  var small=innerWidth<720;
+  var bots=[['Layout','#ffd166'],['Design','#7ddc93'],['Code','#ff7a88'],['Text','#b79cff'],['Style','#ff9f5a'],['Test','#6fd6e8']].slice(0,small?4:6).map(function(d){
+    var c=document.createElement('div');c.className='bc';c.style.setProperty('--c',d[1]);
+    var n=document.createElement('b');n.textContent=d[0];c.appendChild(n);layer.appendChild(c);return c;
+  });
+  var next=0,until=0,timer=null;
+  function move(c,x,y){c.style.transform='translate('+Math.max(4,Math.min(x,document.documentElement.clientWidth-64))+'px,'+y+'px)'}
+  function roam(c){move(c,Math.random()*innerWidth,scrollY+90+Math.random()*(innerHeight-150))}
+  function wake(){
+    until=Date.now()+4500;
+    bots.forEach(function(c){c.classList.add('on')});
+    if(timer)return;
+    timer=setInterval(function(){
+      if(Date.now()>until){clearInterval(timer);timer=null;bots.forEach(function(c){c.classList.remove('on')});return}
+      bots.forEach(function(c){if(!c.busy)roam(c)});
+    },550);
+  }
+  function box(el){
+    var c=bots[next++%bots.length],r=el.getBoundingClientRect();
+    if(!r.width)return;
+    var x=r.left+scrollX,y=r.top+scrollY;
+    c.busy=true;move(c,x,y);
+    setTimeout(function(){
+      var b=document.createElement('div');b.className='bx';b.style.left=x+'px';b.style.top=y+'px';b.style.width=b.style.height='0px';
+      var t=document.createElement('i');t.textContent=el.tagName.toLowerCase()+' · '+Math.round(r.width)+'×'+Math.round(r.height);b.appendChild(t);layer.appendChild(b);
+      b.offsetWidth;b.style.width=r.width+'px';b.style.height=r.height+'px';move(c,x+r.width,y+r.height);
+      setTimeout(function(){b.style.opacity=0;c.busy=false},800);
+      setTimeout(function(){b.remove()},1150);
+    },420);
+  }
+  function build(list){wake();list.forEach(function(el,i){if(el)setTimeout(function(){box(el)},i*170)})}
+  function type(p){
+    var full=p.textContent,i=0;
+    p.style.minHeight=p.offsetHeight+'px';p.setAttribute('aria-label',full);p.textContent='';
+    var t=setInterval(function(){i+=3;p.textContent=full.slice(0,i);if(i>=full.length){clearInterval(t);p.style.minHeight=''}},18);
+  }
+  var hero=document.querySelector('.hero');
+  function start(){
+    type(hero.querySelector('p'));
+    build([hero.querySelector('.eyebrow'),hero.querySelector('h1'),hero.querySelector('p'),hero.querySelector('.row'),document.querySelector('header .wrap')]);
+  }
+  var wait=setInterval(function(){if(hero.classList.contains('go')){clearInterval(wait);setTimeout(start,500)}},100);
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;seen.unobserve(e.target);
+    var sec=e.target.closest('section');
+    setTimeout(function(){
+      var items=[].filter.call(sec.querySelectorAll('.project-card,.card,.step,form,.about p'),function(n){var r=n.getBoundingClientRect();return r.width&&r.top<innerHeight*.9&&r.bottom>80});
+      build([e.target].concat(items.slice(0,4)));
+    },250);
+  })},{threshold:.5});
+  document.querySelectorAll('section.s h2').forEach(function(h){seen.observe(h)});
+})();
+</script>
 </body>
 </html>
