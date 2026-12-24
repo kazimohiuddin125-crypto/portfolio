@@ -279,6 +279,7 @@ section.s .num{font-size:11px;letter-spacing:.2em;color:#e58b94}
 footer nav{flex-wrap:wrap}
 .hp{position:absolute;left:-9999px}
 #ok.err{color:#ffd0d4}
+section.s.mar .btn{color:#fff!important}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top" aria-label="Kazi Mohiuddin Mostasim home">Kazi <b>Mohiuddin</b></a>
@@ -528,15 +529,13 @@ textarea{min-height:130px;resize:vertical}
   <h2 class="rv">Let's build something.</h2>
   <div class="contact">
     <p class="rv">I take on a small number of projects at a time. Tell me about yours and I'll reply within two working days. You can also email me at <a href="mailto:kazimohiuddin125@gmail.com">kazimohiuddin125@gmail.com</a> or call <a href="tel:+8801985009015">+880 1985-009015</a>.</p>
-    <form id="f" class="rv" action="https://formsubmit.co/kazimohiuddin125@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New project enquiry from your portfolio">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://kazimohiuddin125-crypto.github.io/portfolio/?message=sent">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="f" class="rv" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="b6e277c8-433c-4528-8eef-474efa213969">
+      <input type="hidden" name="subject" value="New project enquiry from your portfolio">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Name<input id="name" name="name" autocomplete="name" required></label>
       <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-      <label>Project<textarea id="project" name="project" required></textarea></label>
+      <label>Project<textarea id="project" name="message" required></textarea></label>
       <button class="btn" type="submit">Send message</button>
       <div id="ok" role="status" aria-live="polite">Submitting your message…</div>
     </form>
@@ -600,16 +599,16 @@ footer strong{color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-s
   // contact form: send without leaving the page
   var form=document.getElementById('f'),ok=document.getElementById('ok'),send=form.querySelector('button');
   function say(msg,bad){ok.textContent=msg;ok.style.display='block';ok.classList.toggle('err',!!bad)}
-  if(/[?&]message=sent/.test(location.search)){say('Thank you! Your message has been sent.');document.getElementById('contact').scrollIntoView()}
   form.addEventListener('submit',function(e){
     if(!window.fetch)return;
     e.preventDefault();send.disabled=true;say('Sending your message…');
-    var data={};new FormData(form).forEach(function(v,k){if(k!=='_next')data[k]=v});
-    data._replyto=data.email;
-    fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    var data={};new FormData(form).forEach(function(v,k){data[k]=v});
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed')})})
       .then(function(){form.reset();say('Thank you! Your message has been sent.')})
-      .catch(function(){say('Sorry, the message could not be sent. Please email kazimohiuddin125@gmail.com directly.',true)})
+      .catch(function(e){
+        var why=e&&e.message&&e.message!=='failed'?' (Reason: '+e.message+')':'';
+        say('Sorry, the message could not be sent. Please email kazimohiuddin125@gmail.com directly.'+why,true)})
       .then(function(){send.disabled=false});
   });
 
