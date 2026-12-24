@@ -42,7 +42,21 @@ a{color:inherit}
 @keyframes ld{to{transform:none}}
 #prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:50;background:linear-gradient(90deg,#198383,#ffffff);transform:scaleX(0);transform-origin:left}
 </style>
-<div id="pre"><div class="nm">Kazi <b>Mohiuddin</b></div><div class="bar"><i></i></div></div>
+<style>
+#pre .drop{position:absolute;top:0;left:50%;margin-left:-16px;width:32px;display:flex;flex-direction:column;align-items:center;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+#pre .drop i{width:2px;height:calc(50vh - 130px);min-height:40px;background:#8d8a82}
+#pre .drop s{width:16px;height:13px;border-radius:4px 4px 2px 2px;background:#77736b}
+#pre .drop u{width:32px;height:32px;margin-top:-2px;border-radius:50%;background:#4a4842;animation:on .7s .7s forwards}
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes on{20%,55%{background:#ffe9a3;box-shadow:0 0 22px 8px rgba(255,214,110,.8),0 0 90px 45px rgba(255,196,77,.28)}35%{background:#4a4842;box-shadow:none}100%{background:#ffe9a3;box-shadow:0 0 22px 8px rgba(255,214,110,.8),0 0 90px 45px rgba(255,196,77,.28)}}
+#pre .nm{text-align:center;padding:0 16px;font-weight:800}
+#pre .nm span{display:inline-block;opacity:0;animation:letter .5s calc(1.15s + var(--i)*60ms) forwards}
+@keyframes letter{from{opacity:0;transform:translateY(14px);text-shadow:0 0 24px #ffd66e}to{opacity:1;transform:none;text-shadow:none}}
+#pre .role{font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-align:center;opacity:0;animation:role .6s 2.1s forwards}
+@keyframes role{to{opacity:.75}}
+#pre .bar i{animation-duration:2.8s}
+</style>
+<div id="pre"><div class="drop" aria-hidden="true"><i></i><s></s><u></u></div><div class="nm" aria-label="Kazi Mohiuddin"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">z</span><span style="--i:3">i</span> <b><span style="--i:4">M</span><span style="--i:5">o</span><span style="--i:6">h</span><span style="--i:7">i</span><span style="--i:8">u</span><span style="--i:9">d</span><span style="--i:10">d</span><span style="--i:11">i</span><span style="--i:12">n</span></b></div><div class="role">CSE Student · Developer</div><div class="bar"><i></i></div></div>
 <div id="prog"></div>
 
 <style>
@@ -572,7 +586,7 @@ footer strong{color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;font-s
   // preloader + hero intro
   var pre=document.getElementById('pre'),hero=document.querySelector('.hero'),started=false;
   function go(){if(started)return;started=true;pre.classList.add('off');setTimeout(function(){hero.classList.add('go')},350)}
-  addEventListener('load',function(){setTimeout(go,reduce?0:1300)});setTimeout(go,3200);
+  addEventListener('load',function(){setTimeout(go,reduce?0:2900)});setTimeout(go,4500);
 
   // scroll progress + active nav
   var prog=document.getElementById('prog'),links=[].slice.call(document.querySelectorAll('header nav a[href^="#"]:not(.btn)'));
