@@ -27,6 +27,7 @@ a{color:inherit}
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('lt')}catch(e){}</script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -1180,6 +1181,85 @@ html body #ok{color:var(--ac)}
     ['wheel','touchstart'].forEach(function(ev){addEventListener(ev,function(){clearInterval(timer)},{once:true,passive:true})});
     history.replaceState(null,'',id);
   });
+})();
+</script>
+<!-- ===== Pull-lamp theme switch ===== -->
+<style>
+#lamp{position:fixed;top:0;right:max(20px,calc(50% - 600px));z-index:19;width:56px;pointer-events:none}
+#lamp button{all:unset;display:flex;flex-direction:column;align-items:center;width:56px;cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,2.4,.5,1)}
+#lamp button.drag{cursor:grabbing;transition:none}
+#lamp button:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:8px}
+#lamp .cord{width:2px;height:104px;background:#8d8a82}
+#lamp .cap{width:16px;height:13px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(#55524c 0 3px,#8d8a82 3px 5px)}
+#lamp .bulb{width:32px;height:32px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffdf4,#ffe9a3 45%,#ffc94d);box-shadow:0 0 14px 4px rgba(255,214,110,.85),0 0 48px 18px rgba(255,196,77,.35);animation:lampglow 3s ease-in-out infinite}
+@keyframes lampglow{50%{box-shadow:0 0 18px 6px rgba(255,214,110,.95),0 0 62px 24px rgba(255,196,77,.42)}}
+@media(max-width:720px){#lamp{right:8px}#lamp .cord{height:80px}#lamp .bulb{width:26px;height:26px}}
+@media print{#lamp{display:none}}
+
+/* ===== Off-white + black theme ===== */
+html.lt{--b1:#f4f1e8;--b2:#fbf9f3;--b3:#0d0d0d;--es:#0d0d0d;--es2:#3b3a36;--mr:#0d0d0d;--ac:#0d0d0d;--iv:#f4f1e8;--iv2:#f4f1e8;--ln:rgba(13,13,13,.16);
+ --bg:#f4f1e8;--ink:#0d0d0d;--soft:#3b3a36;--mute:#5f5d57;--line:rgba(13,13,13,.16);--card:#fbf9f3;--red:#0d0d0d}
+html.lt header{background:rgba(244,241,232,.88);box-shadow:0 16px 36px -24px rgba(0,0,0,.35)}
+html.lt header nav a:not(.btn)[style*="color"]{color:#0d0d0d!important}
+html.lt body .hero{background:radial-gradient(ellipse at 75% 40%,#e4dfd1 0%,#f4f1e8 62%)}
+html.lt body .hero::before{background-image:linear-gradient(rgba(13,13,13,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(13,13,13,.07) 1px,transparent 1px)}
+html.lt .bigword{-webkit-text-stroke-color:rgba(13,13,13,.35)}
+html.lt #gl{filter:grayscale(1) invert(1) brightness(.75)}
+html.lt .fallback{filter:grayscale(1) blur(2px)}
+html.lt #glow{background:radial-gradient(circle,rgba(13,13,13,.07),transparent 65%)}
+html.lt body .hero h1 em{background:#0d0d0d;border-radius:14px;padding:.02em .22em 0}
+html.lt body .hero h1 em .w i,html.lt body .ln em{color:#f4f1e8!important;-webkit-text-fill-color:#f4f1e8!important}
+html.lt body .ln em{background:#0d0d0d;border-radius:12px;padding:0 .2em .04em}
+html.lt body .hero .eyebrow,html.lt body section.s.s .num{background:transparent!important;border-color:rgba(13,13,13,.35)}
+html.lt body section.s.s#about,html.lt body section.s.s#process{background:#ece8dc!important}
+html.lt .track span::after{color:#f4f1e8}
+html.lt .project-cover{background:linear-gradient(135deg,#2b2b29,#0d0d0d);filter:grayscale(1)}
+html.lt .project-index{color:#f4f1e8}
+html.lt body .project-actions .disabled{color:#77746c!important}
+html.lt .edu-mark{background:#0d0d0d;color:#f4f1e8}
+html.lt .spot>.glow{background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(13,13,13,.07),transparent 70%)}
+html.lt body section.s.s .card:hover,html.lt body .step:hover,html.lt body .project-card:hover{box-shadow:0 26px 46px -28px rgba(0,0,0,.45)!important}
+html.lt .bc{filter:grayscale(1) brightness(.35)}
+html.lt .bc b{color:#fff}
+html.lt .totop{border-color:#f4f1e8}
+html.lt body .btn{box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+html.lt body .btn.ghost{border-color:rgba(13,13,13,.45);box-shadow:none}
+html.lt body .btn.ghost:hover{border-color:#0d0d0d}
+html.lt body section.s.s#contact form .btn{background:#0d0d0d!important}
+/* contact: black block, off-white form */
+html.lt body section.s.s#contact{background:#0d0d0d!important}
+html.lt body section.s.s#contact .ln em{background:#f4f1e8;color:#0d0d0d!important;-webkit-text-fill-color:#0d0d0d!important}
+html.lt body footer{color:#cfcbc0;border-top:1px solid rgba(244,241,232,.18)}
+</style>
+<div id="lamp"><button type="button" aria-label="Pull to change theme" aria-pressed="false" title="Pull to change theme"><span class="cord"></span><span class="cap"></span><span class="bulb"></span></button></div>
+<script>
+(function(){
+  var root=document.documentElement,b=document.querySelector('#lamp button'),
+      meta=document.querySelector('meta[name="theme-color"]'),start=null,dy=0;
+  function sync(){
+    var light=root.classList.contains('lt');
+    b.setAttribute('aria-pressed',light);
+    if(meta)meta.content=light?'#f4f1e8':'#071a14';
+  }
+  function flip(){
+    root.classList.toggle('lt');sync();
+    try{localStorage.setItem('theme',root.classList.contains('lt')?'light':'dark')}catch(e){}
+  }
+  function toggle(){
+    if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(flip);
+    else flip();
+  }
+  b.addEventListener('pointerdown',function(e){if(e.button)return;start=e.clientY;dy=0;b.classList.add('drag');b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',function(e){if(start===null)return;dy=Math.max(0,Math.min(60,e.clientY-start));b.style.transform='translateY('+dy+'px)'});
+  function release(e){
+    if(start===null)return;start=null;b.classList.remove('drag');b.style.transform='';
+    if(e.type==='pointerup'&&(dy>24||dy<5))toggle();
+  }
+  b.addEventListener('pointerup',release);
+  b.addEventListener('pointercancel',release);
+  /* keyboard: Enter / Space */
+  b.addEventListener('click',function(e){if(e.detail===0)toggle()});
+  sync();
 })();
 </script>
 </body>
