@@ -50,14 +50,17 @@ a{color:inherit}
 #pre .drop u{width:32px;height:32px;margin-top:-2px;border-radius:50%;background:#4a4842;animation:on .7s .4s forwards}
 @media(max-width:720px){#pre .drop{right:8px}#pre .drop i{height:80px}#pre .drop u{width:26px;height:26px}}
 @keyframes on{35%{background:#4a4842;box-shadow:none}20%,55%,100%{background:radial-gradient(circle at 38% 35%,#fffdf4,#ffe9a3 45%,#ffc94d);box-shadow:0 0 14px 4px rgba(255,214,110,.85),0 0 48px 18px rgba(255,196,77,.35)}}
-#pre .nm{text-align:center;padding:0 16px;font-weight:800}
-#pre .nm span{display:inline-block;opacity:0;animation:letter .5s calc(1.15s + var(--i)*60ms) forwards}
-@keyframes letter{from{opacity:0;transform:translateY(14px);text-shadow:0 0 24px #ffd66e}to{opacity:1;transform:none;text-shadow:none}}
-#pre .role{font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-align:center;opacity:0;animation:role .6s 2.1s forwards}
-@keyframes role{to{opacity:.75}}
-#pre .bar i{animation-duration:2.8s}
+#pre .nm{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;padding:0 16px;font-size:clamp(38px,8vw,92px);font-weight:800;letter-spacing:-.045em;line-height:1.15}
+#pre .nm>*{display:inline-block;overflow:hidden;padding:0 .04em .12em;font-weight:inherit}
+#pre .nm span{display:inline-block;transform:translateY(120%) rotate(8deg);animation:letter .8s cubic-bezier(.2,.85,.25,1) calc(.9s + var(--i)*65ms) forwards}
+@keyframes letter{to{transform:none}}
+#pre .line{width:min(420px,70vw);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd66e,transparent);transform:scaleX(0);animation:line 1s cubic-bezier(.6,0,.2,1) 1.8s forwards}
+@keyframes line{to{transform:scaleX(1)}}
+#pre{gap:10px;transition:opacity .8s ease,visibility .8s,transform .8s ease}
+#pre::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 35% at 50% 50%,rgba(255,206,100,.16),transparent 70%);opacity:0;animation:warm 1.4s .7s forwards}
+@keyframes warm{to{opacity:1}}
 </style>
-<div id="pre"><div class="drop" aria-hidden="true"><i></i><s></s><u></u></div><div class="nm" aria-label="Kazi Mohiuddin"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">z</span><span style="--i:3">i</span> <b><span style="--i:4">M</span><span style="--i:5">o</span><span style="--i:6">h</span><span style="--i:7">i</span><span style="--i:8">u</span><span style="--i:9">d</span><span style="--i:10">d</span><span style="--i:11">i</span><span style="--i:12">n</span></b></div><div class="role">CSE Student · Developer</div><div class="bar"><i></i></div></div>
+<div id="pre"><div class="drop" aria-hidden="true"><i></i><s></s><u></u></div><div class="nm" aria-label="Kazi Mohiuddin"><em style="font-style:normal"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">z</span><span style="--i:3">i</span></em><b><span style="--i:4">M</span><span style="--i:5">o</span><span style="--i:6">h</span><span style="--i:7">i</span><span style="--i:8">u</span><span style="--i:9">d</span><span style="--i:10">d</span><span style="--i:11">i</span><span style="--i:12">n</span></b></div><div class="line" aria-hidden="true"></div></div>
 <div id="prog"></div>
 
 <style>
