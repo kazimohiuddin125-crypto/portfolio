@@ -43,12 +43,13 @@ a{color:inherit}
 #prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:50;background:linear-gradient(90deg,#198383,#ffffff);transform:scaleX(0);transform-origin:left}
 </style>
 <style>
-#pre .drop{position:absolute;top:0;left:50%;margin-left:-16px;width:32px;display:flex;flex-direction:column;align-items:center;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
-#pre .drop i{width:2px;height:calc(50vh - 130px);min-height:40px;background:#8d8a82}
-#pre .drop s{width:16px;height:13px;border-radius:4px 4px 2px 2px;background:#77736b}
-#pre .drop u{width:32px;height:32px;margin-top:-2px;border-radius:50%;background:#4a4842;animation:on .7s .7s forwards}
-@keyframes drop{from{transform:translateY(-100%)}}
-@keyframes on{20%,55%{background:#ffe9a3;box-shadow:0 0 22px 8px rgba(255,214,110,.8),0 0 90px 45px rgba(255,196,77,.28)}35%{background:#4a4842;box-shadow:none}100%{background:#ffe9a3;box-shadow:0 0 22px 8px rgba(255,214,110,.8),0 0 90px 45px rgba(255,196,77,.28)}}
+/* same spot and size as the page lamp, so the light never moves */
+#pre .drop{position:absolute;top:0;right:max(20px,calc(50% - 600px));width:56px;display:flex;flex-direction:column;align-items:center}
+#pre .drop i{width:2px;height:104px;background:#8d8a82}
+#pre .drop s{width:16px;height:13px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(#55524c 0 3px,#8d8a82 3px 5px)}
+#pre .drop u{width:32px;height:32px;margin-top:-2px;border-radius:50%;background:#4a4842;animation:on .7s .4s forwards}
+@media(max-width:720px){#pre .drop{right:8px}#pre .drop i{height:80px}#pre .drop u{width:26px;height:26px}}
+@keyframes on{35%{background:#4a4842;box-shadow:none}20%,55%,100%{background:radial-gradient(circle at 38% 35%,#fffdf4,#ffe9a3 45%,#ffc94d);box-shadow:0 0 14px 4px rgba(255,214,110,.85),0 0 48px 18px rgba(255,196,77,.35)}}
 #pre .nm{text-align:center;padding:0 16px;font-weight:800}
 #pre .nm span{display:inline-block;opacity:0;animation:letter .5s calc(1.15s + var(--i)*60ms) forwards}
 @keyframes letter{from{opacity:0;transform:translateY(14px);text-shadow:0 0 24px #ffd66e}to{opacity:1;transform:none;text-shadow:none}}
@@ -446,6 +447,10 @@ section.s{padding:100px 0;border-top:1px solid var(--line)}
   <div class="projects-foot rv">
     <span class="projects-count"><b>04</b> PROJECTS &amp; IDEAS</span>
     <a class="projects-github" href="https://github.com/kazimohiuddin125-crypto" target="_blank" rel="noopener noreferrer">View all my GitHub repositories ↗</a>
+  </div>
+  <div id="gh" hidden>
+    <h3>Recently updated on GitHub</h3>
+    <div class="gh-grid"></div>
   </div>
 </div></section>
 
@@ -1197,9 +1202,47 @@ html body #ok{color:var(--ac)}
   });
 })();
 </script>
+<!-- ===== Recent GitHub repositories ===== -->
+<style>
+#gh{margin-top:48px}
+#gh>h3{font-size:21px;margin-bottom:18px}
+.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.repo{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;overflow-wrap:anywhere;transition:transform .2s,border-color .2s}
+.repo:hover{transform:translateY(-4px);border-color:var(--mr)}
+.repo strong{font-size:16px}
+.repo span{font-size:13px;color:var(--soft)}
+.repo small{margin-top:auto;font-size:11px;color:var(--mute)}
+@media(max-width:980px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.gh-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  if(!window.fetch)return;
+  var box=document.getElementById('gh'),grid=box.querySelector('.gh-grid'),KEY='gh-repos';
+  function el(tag,text){var n=document.createElement(tag);n.textContent=text;return n}
+  function show(list){
+    list.filter(function(r){return !r.fork&&/^https:\/\/github\.com\//.test(r.html_url)}).slice(0,6).forEach(function(r){
+      var a=el('a','');a.className='repo';a.href=r.html_url;a.target='_blank';a.rel='noopener noreferrer';
+      var date=new Date(r.pushed_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+      a.appendChild(el('strong',r.name));
+      if(r.description)a.appendChild(el('span',r.description));
+      a.appendChild(el('small',(r.language?r.language+' · ':'')+'Updated '+date));
+      grid.appendChild(a);
+    });
+    box.hidden=!grid.children.length;
+  }
+  /* keep a copy for this visit: GitHub limits how often one visitor can ask */
+  try{var saved=JSON.parse(sessionStorage.getItem(KEY));if(saved)return show(saved)}catch(e){}
+  fetch('https://api.github.com/users/kazimohiuddin125-crypto/repos?sort=pushed&per_page=12')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(list){try{sessionStorage.setItem(KEY,JSON.stringify(list))}catch(e){}show(list)})
+    .catch(function(){});
+})();
+</script>
+
 <!-- ===== Pull-lamp theme switch ===== -->
 <style>
-#lamp{position:fixed;top:0;right:max(20px,calc(50% - 600px));z-index:19;width:56px;pointer-events:none}
+#lamp{position:fixed;top:0;right:max(20px,calc(50% - 600px));z-index:19;width:56px;pointer-events:none;transform-origin:50% 0;view-transition-name:lamp}
 #lamp button{all:unset;display:flex;flex-direction:column;align-items:center;width:56px;cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,2.4,.5,1)}
 #lamp button.drag{cursor:grabbing;transition:none}
 #lamp button:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:8px}
@@ -1259,7 +1302,23 @@ html.lt body footer{color:#cfcbc0;border-top:1px solid rgba(244,241,232,.18)}
     root.classList.toggle('lt');sync();
     try{localStorage.setItem('theme',root.classList.contains('lt')?'light':'dark')}catch(e){}
   }
+  var lamp=document.getElementById('lamp'),ac;
+  function clickSound(){
+    try{
+      var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+      ac=ac||new A();if(ac.state==='suspended')ac.resume();
+      var n=Math.floor(ac.sampleRate*.035),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+      for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
+      var src=ac.createBufferSource(),g=ac.createGain();g.gain.value=.5;
+      src.buffer=buf;src.connect(g);g.connect(ac.destination);src.start();
+    }catch(e){}
+  }
+  function swing(){
+    if(!lamp.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    lamp.animate([0,11,-8,6,-4,2,-1,0].map(function(a){return {transform:'rotate('+a+'deg)'}}),{duration:2200,easing:'ease-in-out'});
+  }
   function toggle(){
+    clickSound();swing();
     if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(flip);
     else flip();
   }
