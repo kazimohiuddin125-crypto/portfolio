@@ -62,5 +62,152 @@
     "note": "",
     "image": "",
     "mono": "KM"
+  },
+  {
+    "title": "Online Shop",
+    "category": "Web application",
+    "type": "Planned project",
+    "description": "An online store with product search, a shopping cart and an order dashboard.",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "JavaScript"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Student Result Portal",
+    "category": "Web application",
+    "type": "Planned project",
+    "description": "A portal where teachers enter marks and students view results and CGPA.",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "CRUD"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Library Management System",
+    "category": "Database application",
+    "type": "Planned project",
+    "description": "Book issue, return and fine tracking for a campus library.",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "CRUD"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Blood Donor Finder",
+    "category": "Android application",
+    "type": "Planned project",
+    "description": "Find nearby blood donors by group and area, and send a request.",
+    "tags": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firebase"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Expense Tracker",
+    "category": "Android application",
+    "type": "Planned project",
+    "description": "Record daily spending and see monthly summaries by category.",
+    "tags": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firestore"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Class Routine App",
+    "category": "Android application",
+    "type": "Planned project",
+    "description": "Class schedule, exam dates and reminders in one place.",
+    "tags": [
+      "Kotlin",
+      "Firebase"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Restaurant Ordering Site",
+    "category": "Web application",
+    "type": "Planned project",
+    "description": "A digital menu with table ordering and a kitchen order list.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Doctor Appointment Booking",
+    "category": "Web application",
+    "type": "Planned project",
+    "description": "Patients pick a doctor and time slot; the clinic manages bookings.",
+    "tags": [
+      "PHP",
+      "MySQL"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "Weather Dashboard",
+    "category": "Web application",
+    "type": "Planned project",
+    "description": "Search a city and see current weather and the coming days.",
+    "tags": [
+      "JavaScript",
+      "API",
+      "CSS"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
+  },
+  {
+    "title": "File Organizer Tool",
+    "category": "Python tool",
+    "type": "Planned project",
+    "description": "A script that sorts files into folders by type and date.",
+    "tags": [
+      "Python",
+      "Automation"
+    ],
+    "demo": "",
+    "github": "",
+    "note": "Coming soon",
+    "image": ""
   }
 ]
